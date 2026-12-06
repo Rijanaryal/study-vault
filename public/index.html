@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyVault — Your study space</title>
+<link rel="stylesheet" href="/style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <div class="login-card"><div class="brand-mark">SV</div><h1>StudyVault</h1><p>Your notes. Neatly organised.</p>
+  <form id="loginForm"><input id="password" type="password" placeholder="Enter your password" required><button class="primary">Unlock StudyVault</button></form><small id="loginError"></small></div>
+</div>
+<div id="appView" hidden>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">SV</div><div><b>StudyVault</b><small>PERSONAL STUDY SPACE</small></div></div>
+  <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search notes, questions and answers…"></div>
+  <div class="top-actions"><button id="themeBtn" class="icon-btn" title="Toggle theme">◐</button><button id="logoutBtn" class="icon-btn" title="Log out">↪</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-label">YOUR LIBRARY</div><nav id="subjectNav"></nav>
+<div class="sidebar-bottom"><span class="online-dot"></span> Notes sync through your server</div></aside>
+<main class="main">
+  <div class="page-heading"><div><p class="eyebrow">YOUR KNOWLEDGE, IN ORDER</p><h1 id="subjectTitle">IIT</h1><p id="subjectSub">Keep every idea in its own place.</p></div><button id="newNoteBtn" class="primary">＋ New note</button></div>
+  <section id="listView"><div class="list-toolbar"><b id="noteCount">0 notes</b><span>Choose a note to read or edit</span></div><div id="notesGrid" class="notes-grid"></div><div id="emptyState" class="empty-state"><div class="empty-icon">✎</div><h3>No notes here yet</h3><p>Create your first note for this subject.</p><button id="emptyNewBtn" class="primary">＋ Create note</button></div></section>
+  <section id="editorView" hidden>
+    <div class="editor-top"><button id="backBtn" class="text-btn">← All notes</button><span id="saveStatus">Not saved yet</span></div>
+    <label class="field-label" for="noteTitle">NOTE TITLE</label><input id="noteTitle" class="title-input" placeholder="Give this note a title…">
+    <div class="editor-grid">
+      <div class="editor-panel"><div class="panel-head"><label for="questionBox">QUESTION / TOPIC</label><span>01</span></div><div id="questionBox" class="rich-box" contenteditable="true" data-placeholder="Write your question or topic here…"></div></div>
+      <div id="answerPanel" class="editor-panel answer-panel"><div class="panel-head"><label for="answerBox">ANSWER / NOTES</label><div class="answer-tools"><button id="copyAnswerBtn" class="panel-action" type="button" title="Copy answer">⧉ <span>Copy</span></button><button id="expandAnswerBtn" class="panel-action" type="button" title="Open answer full screen" aria-pressed="false">⛶ <span>Full screen</span></button><span>02</span></div></div>
+        <div class="format-bar"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button id="fractionBtn">½ Fraction</button><button id="mathBtn">∑ Math</button></div>
+        <div id="answerBox" class="rich-box answer-box" contenteditable="true" data-placeholder="Write the answer here. Use the tools above to format it…"></div>
+      </div>
+    </div>
+    <div class="editor-footer"><label class="attach-btn">＋ Attach PDF<input id="pdfInput" type="file" accept="application/pdf" hidden></label><span id="attachmentName"></span><div class="footer-actions"><button id="deleteBtn" class="danger-btn">Delete</button><button id="saveBtn" class="primary">Save note ✓</button></div></div>
+  </section>
+</main></div>
+</div>
+<div id="mathModal" class="modal" hidden><div class="modal-card"><h3>Insert maths notation</h3><p>Enter LaTeX, for example: <code>\\frac{a}{b}</code> or <code>x^2</code></p><input id="mathInput" value="\\frac{a}{b}"><div class="modal-actions"><button id="cancelMath" class="text-btn">Cancel</button><button id="insertMath" class="primary">Insert</button></div></div></div>
+<script src="/app.js"></script>
+</body></html>
